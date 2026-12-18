@@ -1,0 +1,425 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-ink: #102c3b;
+  --color-muted: #526777;
+  --color-teal: #007b74;
+  --color-teal-dark: #005e59;
+  --color-line: #dce6e6;
+  --color-control-line: #809496;
+  --color-surface: #f7faf9;
+  --color-error: #a33439;
+}
+
+@layer base {
+  body {
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:z-10 focus:m-3 focus:rounded-lg focus:bg-white focus:p-3;
+  }
+
+  .brand {
+    color: var(--color-ink);
+    font-size: 1.24rem;
+    font-weight: 780;
+    letter-spacing: 0.045em;
+  }
+
+  .brand-icon {
+    @apply grid size-8 shrink-0 place-items-center rounded-lg bg-teal text-white sm:size-9;
+  }
+
+  .brand:hover {
+    color: var(--color-teal-dark);
+  }
+
+  .nav-link {
+    @apply rounded-lg px-2.5 py-2.5 text-center text-sm font-medium text-muted sm:px-3.5;
+    transition:
+      color 150ms,
+      background 150ms;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    background-color: #e8f4f1;
+    color: var(--color-teal-dark);
+  }
+
+  .nav-link:active {
+    background-color: #d7eeea;
+  }
+
+  .search-page {
+    padding-block: clamp(2.85rem, 7.5vw, 7rem) 4rem;
+  }
+
+  .search-intro {
+    margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+    text-align: center;
+  }
+
+  .hero-heading,
+  .page-heading {
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .hero-heading {
+    font-size: clamp(2.05rem, 5.85vw, 5rem);
+  }
+
+  .hero-heading span {
+    display: block;
+    color: var(--color-teal);
+  }
+
+  .search-intro p,
+  .page-lead {
+    @apply text-muted;
+    margin-top: 1.2rem;
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .search-module {
+    width: min(100%, 67rem);
+    margin-inline: auto;
+  }
+
+  .search-form {
+    @apply rounded-2xl border border-line bg-white;
+    box-shadow:
+      0 12px 32px rgb(22 57 58 / 6%),
+      0 1px 3px rgb(22 57 58 / 4%);
+  }
+
+  .search-fields {
+    @apply grid items-start gap-4 p-4 sm:p-5;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+    column-gap: 0.65rem;
+    row-gap: 0.85rem;
+  }
+
+  .route-field {
+    grid-column: 1;
+  }
+
+  .route-field-from {
+    grid-row: 1;
+  }
+
+  .route-field-to {
+    grid-row: 2;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 640;
+    line-height: 1.25rem;
+  }
+
+  .select-shell {
+    position: relative;
+  }
+
+  .control {
+    @apply min-h-12 w-full min-w-0 rounded-lg border px-3 text-base text-ink;
+    color-scheme: light;
+    border-color: var(--color-control-line);
+    background-color: #fff;
+    transition:
+      border-color 150ms,
+      background 150ms;
+  }
+
+  .control:not(:disabled):hover {
+    border-color: var(--color-teal);
+  }
+
+  .control:focus-visible {
+    border-color: var(--color-teal);
+  }
+
+  .control[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  .control:disabled {
+    @apply cursor-not-allowed bg-surface text-muted;
+  }
+
+  .route-control {
+    appearance: none;
+    padding-inline: 2.25rem 1.9rem;
+  }
+
+  .location-icon,
+  .select-chevron {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .location-icon {
+    left: 0.7rem;
+    color: var(--color-teal);
+  }
+
+  .route-field-from .location-icon {
+    left: 0.86rem;
+    width: 0.82rem;
+    stroke-width: 3;
+  }
+
+  .select-chevron {
+    right: 0.6rem;
+    color: var(--color-muted);
+  }
+
+  .swap-button {
+    @apply grid size-11 shrink-0 place-items-center self-center rounded-lg border border-control-line bg-white text-teal-dark;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    transition:
+      background 150ms,
+      border-color 150ms;
+  }
+
+  .swap-button svg {
+    transform: rotate(90deg);
+  }
+
+  .swap-button:hover {
+    border-color: var(--color-teal);
+    background: #e8f4f1;
+  }
+
+  .swap-button:active {
+    background: #d7eeea;
+  }
+
+  .date-control {
+    min-inline-size: 0;
+  }
+
+  .date-control::-webkit-date-and-time-value {
+    text-align: start;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-teal px-4 font-semibold whitespace-nowrap text-white;
+    transition: background 150ms;
+  }
+
+  .button-primary:hover {
+    background-color: #006a64;
+  }
+
+  .button-primary:active {
+    background-color: var(--color-teal-dark);
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm leading-snug text-error;
+  }
+
+  .demo-note {
+    @apply flex items-start gap-2.5 border-t border-line px-4 py-3.5 text-sm leading-relaxed text-muted sm:px-5;
+  }
+
+  .demo-note svg {
+    @apply mt-0.5 shrink-0 text-teal;
+  }
+
+  .demo-note strong {
+    @apply font-semibold text-ink;
+  }
+
+  .search-summary {
+    @apply mt-4 rounded-2xl border border-line bg-white p-4 sm:p-5;
+  }
+
+  .search-summary h2 {
+    @apply mb-3 text-lg font-bold;
+  }
+
+  .search-summary dl {
+    @apply grid gap-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)];
+  }
+
+  .search-summary dt,
+  .search-summary p {
+    @apply text-sm text-muted;
+  }
+
+  .search-summary dd {
+    @apply mt-0.5 font-medium;
+  }
+
+  .search-summary p {
+    @apply mt-3;
+  }
+
+  .content-page {
+    max-width: 48rem;
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .page-heading {
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+  }
+
+  .content-page > .button-primary {
+    @apply mt-6;
+  }
+
+  .steps {
+    @apply my-8 list-decimal space-y-5 border-y border-line py-6 pl-6 sm:my-10;
+  }
+
+  .steps li {
+    @apply pl-1;
+  }
+
+  .steps li::marker {
+    @apply font-bold text-teal;
+  }
+
+  .steps h2 {
+    @apply mb-1 text-lg font-semibold;
+  }
+
+  .steps p,
+  .page-note {
+    @apply leading-relaxed text-muted;
+  }
+
+  @media (width < 42rem) {
+    .route-field {
+      position: relative;
+      padding-inline-start: 1.55rem;
+    }
+
+    .route-field::before {
+      position: absolute;
+      inset-inline-start: 0.53rem;
+      width: 1px;
+      background: #94c6c0;
+      content: '';
+    }
+
+    .route-field-from::before {
+      top: 3.125rem;
+      bottom: -0.85rem;
+    }
+
+    .route-field-to::before {
+      top: 0;
+      height: 3.125rem;
+    }
+
+    .route-control {
+      padding-inline-start: 0.75rem;
+    }
+
+    .route-field .location-icon {
+      left: -1.55rem;
+      background-color: white;
+    }
+
+    .route-field-from .location-icon {
+      left: -1.39rem;
+    }
+  }
+
+  @media (min-width: 42rem) {
+    .search-fields {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.75fr) minmax(0, 1fr);
+    }
+
+    .route-fields {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+    }
+
+    .route-field-to {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .swap-button {
+      grid-row: 1;
+      align-self: start;
+      margin-top: 1.75rem;
+    }
+
+    .swap-button svg {
+      transform: none;
+    }
+
+    .search-submit {
+      margin-top: 1.625rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .search-fields {
+      grid-template-columns: minmax(0, 4fr) minmax(10rem, 1.2fr) minmax(5rem, 0.65fr) auto;
+      column-gap: 0.85rem;
+    }
+
+    .route-fields {
+      grid-column: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
