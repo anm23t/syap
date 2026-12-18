@@ -1,0 +1,13 @@
+.DS_Store
+/Диалог.md
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+node_modules/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
