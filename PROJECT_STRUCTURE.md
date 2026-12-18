@@ -88,7 +88,7 @@ Makefile                      сокращения команд разработ
 README.md                     точка входа и инструкция запуска
 ```
 
-Модули vehicles, locations, reviews, notifications и admin добавляются в backend/src/modules/ при подтверждении соответствующих функций. Каталог infrastructure/minio/ зависит от решения по хранению изображений.
+Модули vehicles, locations, reviews, notifications и admin добавляются в backend/src/modules/ после базового сценария по [правилам сервиса](PRODUCT.md). Каталог infrastructure/minio/ зависит от решения по хранению изображений.
 
 ## Шаблон функционального модуля
 
