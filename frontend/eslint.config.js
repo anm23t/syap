@@ -6,7 +6,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'coverage', 'test-results', 'playwright-report']),
   { files: ['**/*.{js,ts,tsx}'], extends: [js.configs.recommended] },
   { files: ['**/*.{ts,tsx}'], extends: [tseslint.configs.recommended] },
   {
