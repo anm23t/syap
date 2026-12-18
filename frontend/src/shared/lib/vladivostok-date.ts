@@ -21,3 +21,20 @@ export function getVladivostokDate(now = new Date()) {
 export function formatSearchDate(date: string) {
   return displayDay.format(new Date(date))
 }
+
+const localTime = new Intl.DateTimeFormat('ru-RU', {
+  timeZone: vladivostokTimeZone,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+export function getVladivostokTime(instant: Date) {
+  return localTime.format(instant)
+}
+
+export function getNextCalendarDate(date: string) {
+  const day = new Date(date)
+  day.setUTCDate(day.getUTCDate() + 1)
+  return day.toISOString().slice(0, 10)
+}

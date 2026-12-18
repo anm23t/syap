@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '../widgets/trip-search/trips.css';
 
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -77,12 +78,11 @@
   }
 
   .search-page {
-    padding-block: clamp(2.85rem, 7.5vw, 7rem) 4rem;
+    padding-block: clamp(1.45rem, 3.8vw, 3.25rem) 3.5rem;
   }
 
   .search-intro {
-    margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
-    text-align: center;
+    margin-bottom: clamp(1.1rem, 2.4vw, 1.65rem);
   }
 
   .hero-heading,
@@ -94,26 +94,19 @@
   }
 
   .hero-heading {
-    font-size: clamp(2.05rem, 5.85vw, 5rem);
+    font-size: clamp(2rem, 4.65vw, 3.65rem);
   }
 
   .hero-heading span {
-    display: block;
     color: var(--color-teal);
   }
 
-  .search-intro p,
   .page-lead {
     @apply text-muted;
     margin-top: 1.2rem;
     font-size: clamp(1rem, 1.7vw, 1.2rem);
     line-height: 1.55;
     text-wrap: pretty;
-  }
-
-  .search-module {
-    width: min(100%, 67rem);
-    margin-inline: auto;
   }
 
   .search-form {
@@ -124,7 +117,7 @@
   }
 
   .search-fields {
-    @apply grid items-start gap-4 p-4 sm:p-5;
+    @apply grid items-start gap-2.5 p-3.5 sm:gap-4 sm:p-5;
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -132,7 +125,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 2.75rem;
     column-gap: 0.65rem;
-    row-gap: 0.85rem;
+    row-gap: 0.7rem;
   }
 
   .route-field {
@@ -240,11 +233,13 @@
     background: #d7eeea;
   }
 
-  .date-control {
+  .date-control,
+  input[type='time'] {
     min-inline-size: 0;
   }
 
-  .date-control::-webkit-date-and-time-value {
+  .date-control::-webkit-date-and-time-value,
+  input[type='time']::-webkit-date-and-time-value {
     text-align: start;
   }
 
@@ -266,7 +261,7 @@
   }
 
   .demo-note {
-    @apply flex items-start gap-2.5 border-t border-line px-4 py-3.5 text-sm leading-relaxed text-muted sm:px-5;
+    @apply mt-2.5 flex items-start gap-2 text-sm leading-relaxed text-muted;
   }
 
   .demo-note svg {
@@ -277,29 +272,39 @@
     @apply font-semibold text-ink;
   }
 
-  .search-summary {
-    @apply mt-4 rounded-2xl border border-line bg-white p-4 sm:p-5;
+  .filter-toolbar {
+    @apply flex flex-wrap items-center justify-between gap-1 border-t border-line px-3 py-1.5 sm:px-4;
   }
 
-  .search-summary h2 {
-    @apply mb-3 text-lg font-bold;
+  .button-text {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-teal-dark;
   }
 
-  .search-summary dl {
-    @apply grid gap-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)];
+  .button-text:not(:disabled):hover {
+    background: #e8f4f1;
   }
 
-  .search-summary dt,
-  .search-summary p {
-    @apply text-sm text-muted;
+  .button-text:not(:disabled):active {
+    background: #d7eeea;
   }
 
-  .search-summary dd {
-    @apply mt-0.5 font-medium;
+  .button-text:disabled {
+    @apply text-muted;
+    opacity: 0.65;
   }
 
-  .search-summary p {
-    @apply mt-3;
+  .filter-toggle[aria-expanded='true'] svg:last-child {
+    transform: rotate(180deg);
+  }
+
+  .extra-search-fields {
+    @apply grid grid-cols-1 items-start gap-2.5 border-t border-line p-3.5 sm:grid-cols-2 sm:gap-4 sm:p-5;
+    min-inline-size: 0;
+  }
+
+  .apply-filters {
+    @apply justify-self-end;
+    grid-column: 1 / -1;
   }
 
   .content-page {
@@ -337,6 +342,10 @@
   }
 
   @media (width < 42rem) {
+    .hero-heading span {
+      display: block;
+    }
+
     .route-field {
       position: relative;
       padding-inline-start: 1.55rem;
@@ -352,7 +361,7 @@
 
     .route-field-from::before {
       top: 3.125rem;
-      bottom: -0.85rem;
+      bottom: -0.7rem;
     }
 
     .route-field-to::before {
@@ -405,6 +414,10 @@
   }
 
   @media (min-width: 64rem) {
+    .extra-search-fields {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .search-fields {
       grid-template-columns: minmax(0, 4fr) minmax(10rem, 1.2fr) minmax(5rem, 0.65fr) auto;
       column-gap: 0.85rem;
