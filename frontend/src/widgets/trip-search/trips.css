@@ -1,0 +1,207 @@
+@layer components {
+  .trip-results {
+    @apply mt-7 sm:mt-8;
+  }
+
+  .results-heading {
+    @apply mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5;
+  }
+
+  .results-heading h2 {
+    @apply text-2xl leading-tight font-bold sm:text-3xl;
+    letter-spacing: -0.025em;
+    width: fit-content;
+    scroll-margin-top: 1rem;
+  }
+
+  .results-heading p {
+    @apply mt-1 text-sm leading-relaxed text-muted;
+    overflow-wrap: anywhere;
+  }
+
+  .results-heading .results-status {
+    @apply font-semibold text-teal-dark;
+  }
+
+  .trip-grid {
+    @apply grid grid-cols-1 items-start gap-3.5 sm:gap-4;
+  }
+
+  .trip-card {
+    @apply min-w-0 overflow-hidden rounded-xl border border-line bg-white;
+  }
+
+  .trip-card-body {
+    @apply px-4 pt-4 pb-3.5 sm:px-5 sm:pt-5;
+  }
+
+  .trip-overview {
+    @apply grid items-start gap-2.5 sm:gap-4;
+    grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto);
+  }
+
+  .trip-time {
+    @apply block text-[1.7rem] leading-tight font-bold text-ink sm:text-[1.95rem];
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trip-stops {
+    @apply relative mt-2.5 grid gap-1.5 text-[0.975rem] leading-snug font-semibold sm:text-base;
+  }
+
+  .trip-stops > span {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.3rem;
+    align-items: start;
+  }
+
+  .trip-stops::before {
+    @apply absolute bg-teal/35;
+    inset-inline-start: 0.47rem;
+    inset-block: 0.65rem 0.8rem;
+    width: 1px;
+    content: '';
+  }
+
+  .trip-stops svg {
+    @apply z-1 justify-self-start bg-white text-teal;
+    margin-top: 0.18rem;
+  }
+
+  .trip-stops span:first-child svg {
+    margin-inline-start: 0.125rem;
+  }
+
+  .trip-price {
+    @apply grid gap-2 text-right;
+  }
+
+  .trip-price strong {
+    @apply block font-bold text-ink;
+  }
+
+  .trip-price p:first-child strong {
+    @apply text-xl leading-tight text-teal-dark sm:text-2xl;
+  }
+
+  .trip-price span {
+    @apply block text-xs text-muted sm:text-sm;
+  }
+
+  .trip-availability {
+    @apply mt-3.5 text-sm font-medium text-teal-dark;
+  }
+
+  .trip-driver {
+    @apply flex items-start justify-between gap-3 border-t border-line px-4 py-3 sm:px-5;
+  }
+
+  .trip-rating {
+    @apply inline-flex shrink-0 items-center gap-1.5 text-sm text-muted;
+  }
+
+  .trip-rating svg {
+    @apply fill-teal/15 text-teal-dark;
+  }
+
+  .trip-details {
+    @apply border-t border-line;
+  }
+
+  .trip-details summary {
+    @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm font-semibold text-teal-dark sm:px-5;
+  }
+
+  .trip-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .trip-details summary:hover {
+    background-color: #edf7f4;
+  }
+
+  .trip-details summary:active {
+    background-color: #d7eeea;
+  }
+
+  .trip-details summary:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .trip-details[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .trip-details-body {
+    @apply space-y-3 px-4 pt-1.5 pb-4 text-sm leading-relaxed text-muted sm:px-5;
+  }
+
+  .trip-details-body dl {
+    @apply grid gap-2;
+  }
+
+  .trip-details-body dt {
+    @apply font-semibold text-ink;
+  }
+
+  .trip-details-body a {
+    @apply text-teal-dark underline;
+  }
+
+  .trip-state {
+    @apply rounded-xl border border-line bg-white p-5 sm:p-7;
+  }
+
+  .trip-state > svg {
+    @apply mb-2 text-teal;
+  }
+
+  .trip-state h3 {
+    @apply text-lg font-bold;
+  }
+
+  .trip-state p {
+    @apply mt-1 text-sm leading-relaxed text-muted;
+  }
+
+  .trip-state button {
+    @apply mt-4;
+  }
+
+  .trip-skeleton {
+    @apply min-h-[15.5rem] space-y-3 p-5;
+  }
+
+  .trip-skeleton span {
+    @apply block h-4 rounded-sm bg-line;
+  }
+
+  .trip-skeleton span:nth-child(1) {
+    width: 24%;
+    height: 1.65rem;
+  }
+  .trip-skeleton span:nth-child(2) {
+    width: 54%;
+  }
+  .trip-skeleton span:nth-child(3) {
+    width: 62%;
+  }
+  .trip-skeleton span:nth-child(4) {
+    width: 41%;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .trip-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .trip-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
