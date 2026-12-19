@@ -1,0 +1,36 @@
+[project]
+name = "syap-backend"
+version = "1.0.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "fastapi>=0.121,<1",
+  "uvicorn>=0.35,<1",
+  "pydantic-settings>=2.10,<3",
+  "structlog>=25,<27",
+  "sqlalchemy[asyncio]>=2.0.44,<2.1",
+  "asyncpg>=0.31,<1",
+  "alembic>=1.17,<2",
+  "aiokafka>=0.12,<1",
+  "httpx>=0.28,<1",
+  "tzdata>=2025.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "pytest-asyncio>=1.2,<2", "ruff>=0.14,<1", "mypy>=1.18,<2"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["pipeline: requires Kafka, Airflow and ClickHouse"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.mypy]
+explicit_package_bases = true
+check_untyped_defs = true

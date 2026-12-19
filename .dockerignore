@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!backend/migrations/**
+!backend/src/**
+!backend/tests/**
+!frontend/legacy/**
+!analytics/clickhouse/queries/**
+**/__pycache__/
+**/.env
