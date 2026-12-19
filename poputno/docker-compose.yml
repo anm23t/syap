@@ -1,0 +1,115 @@
+name: poputno
+x-settings: &settings
+  DATABASE_URL: postgresql://poputno:${POSTGRES_PASSWORD:-localpg}@postgres:5432/poputno
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: poputno
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-localch}
+  KAFKA_SERVERS: kafka:9092
+  KAFKA_TOPIC: trips.v1
+  NO_PROXY: postgres,kafka,clickhouse,127.0.0.1,localhost
+  no_proxy: postgres,kafka,clickhouse,127.0.0.1,localhost
+x-health: &health
+  interval: 5s
+  timeout: 5s
+  retries: 24
+  start_period: 10s
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: poputno
+      POSTGRES_USER: poputno
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localpg}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      <<: *health
+      test: ["CMD", "pg_isready", "-U", "poputno", "-d", "poputno", "-h", "127.0.0.1"]
+
+  kafka:
+    image: apache/kafka-native:3.9.1
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /tmp/kraft-logs
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - kafkadata:/tmp
+    healthcheck:
+      <<: *health
+      test: ["CMD", "nc", "-z", "127.0.0.1", "9092"]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment:
+      CLICKHOUSE_DB: analytics
+      CLICKHOUSE_USER: poputno
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-localch}
+    volumes:
+      - chdata:/var/lib/clickhouse
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'clickhouse-client --user "$$CLICKHOUSE_USER" --password "$$CLICKHOUSE_PASSWORD" --database analytics --query "SELECT 1"']
+
+  api:
+    image: poputno-app:local
+    build: .
+    environment:
+      <<: *settings
+      DEMO_DATA: ${DEMO_DATA:-true}
+    depends_on:
+      postgres: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+
+  events:
+    image: poputno-app:local
+    pull_policy: never
+    command: ["python", "-m", "app.events"]
+    restart: on-failure
+    environment: *settings
+    depends_on:
+      api: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/events.alive').st_mtime < 45"]
+
+  airflow:
+    image: poputno-etl:local
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    environment:
+      <<: *settings
+      USER: airflow
+    volumes:
+      - airflowdata:/opt/airflow
+      - ./dags:/dags:ro
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      interval: 30s
+      timeout: 20s
+      test: ["CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$$(hostname)"']
+
+volumes:
+  pgdata:
+  kafkadata:
+  chdata:
+  airflowdata:
