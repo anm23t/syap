@@ -1,9 +1,0 @@
-*
-!requirements.txt
-!app/
-!app/**
-!analytics/
-!analytics/**
-!migrations/
-!migrations/**
-**/__pycache__/
